@@ -1,0 +1,59 @@
+name: Site et recherche
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "15 5 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  recherche:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scraper/scraper.py
+      - name: Enregistrer les offres
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add donnees/offres.json
+          git diff --cached --quiet || git commit -m "Mise à jour des offres"
+          git pull --rebase
+          git push
+
+  publication:
+    needs: recherche
+    if: always() && (needs.recherche.result == 'success' || needs.recherche.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: mkdir _site && cp -r index.html style.css app.js fonts donnees _site/
+      - uses: actions/upload-pages-artifact@v3
+      - id: deploiement
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,30 @@
+{
+  "zones": [
+    {"ville": "Paris", "region": "Île-de-France", "lat": 48.8589, "lon": 2.347, "rayon": 30},
+    {"ville": "Lyon", "region": "Auvergne-Rhône-Alpes", "lat": 45.758, "lon": 4.8351, "rayon": 30},
+    {"ville": "Marseille", "region": "Provence-Alpes-Côte d'Azur", "lat": 43.2803, "lon": 5.3806, "rayon": 30},
+    {"ville": "Toulouse", "region": "Occitanie", "lat": 43.6007, "lon": 1.4328, "rayon": 30},
+    {"ville": "Lille", "region": "Hauts-de-France", "lat": 50.6311, "lon": 3.0468, "rayon": 30},
+    {"ville": "Bordeaux", "region": "Nouvelle-Aquitaine", "lat": 44.8624, "lon": -0.5848, "rayon": 30},
+    {"ville": "Nantes", "region": "Pays de la Loire", "lat": 47.2382, "lon": -1.5603, "rayon": 30},
+    {"ville": "Strasbourg", "region": "Grand Est", "lat": 48.5691, "lon": 7.7621, "rayon": 30},
+    {"ville": "Rennes", "region": "Bretagne", "lat": 48.1159, "lon": -1.6884, "rayon": 30},
+    {"ville": "Montpellier", "region": "Occitanie", "lat": 43.61, "lon": 3.8742, "rayon": 30},
+    {"ville": "Nice", "region": "Provence-Alpes-Côte d'Azur", "lat": 43.7032, "lon": 7.2528, "rayon": 30},
+    {"ville": "Grenoble", "region": "Auvergne-Rhône-Alpes", "lat": 45.1842, "lon": 5.7155, "rayon": 30},
+    {"ville": "Saint-Étienne", "region": "Auvergne-Rhône-Alpes", "lat": 45.4241, "lon": 4.3665, "rayon": 30}
+  ],
+  "domaines": [
+    {"nom": "Mécanique", "recherche": "mécanique"},
+    {"nom": "Industrie et production", "recherche": "production industrielle"},
+    {"nom": "Informatique", "recherche": "informatique"},
+    {"nom": "Électronique et énergie", "recherche": "électronique énergie"},
+    {"nom": "BTP et génie civil", "recherche": "génie civil"},
+    {"nom": "Marketing et communication", "recherche": "marketing communication"},
+    {"nom": "Commerce", "recherche": "commercial"},
+    {"nom": "Finance et comptabilité", "recherche": "finance comptabilité"},
+    {"nom": "Ressources humaines", "recherche": "ressources humaines"},
+    {"nom": "Design", "recherche": "design"}
+  ],
+  "pause": 5
+}

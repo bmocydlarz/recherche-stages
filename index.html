@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stages en France</title>
+    <meta name="description" content="Des offres de stage LinkedIn et Indeed sur une carte. Gratuit et sans compte.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="fonts/font.css">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+    <p class="wordmark">Stages en France</p>
+    <nav aria-label="Sections">
+        <button type="button" data-tab="offers" aria-current="page">Offres</button>
+        <button type="button" data-tab="mine">Mes offres <span id="mine-count"></span></button>
+        <button type="button" data-tab="profile">Mon profil</button>
+        <button type="button" data-tab="about">À propos</button>
+    </nav>
+</header>
+
+<!-- OFFRES -->
+<main id="tab-offers" class="page wide">
+    <div class="page-head">
+        <h1>Trouve un stage près de chez toi</h1>
+        <p id="updated" class="hint"></p>
+    </div>
+
+    <form id="zone-form" class="row" novalidate>
+        <div class="field grow">
+            <label for="zone-city">Ville</label>
+            <input type="text" id="zone-city" list="city-options" autocomplete="off" placeholder="Lyon">
+            <datalist id="city-options"></datalist>
+        </div>
+        <div class="field">
+            <label for="zone-radius">Rayon</label>
+            <select id="zone-radius"></select>
+        </div>
+        <button class="btn primary" type="submit">Ajouter la zone</button>
+    </form>
+    <p id="zone-status" class="status" role="status"></p>
+    <ul id="zone-list" class="zones" aria-label="Zones choisies"></ul>
+
+    <form id="filters" class="row">
+        <div class="field grow">
+            <label for="f-text">Rechercher</label>
+            <input type="search" id="f-text" placeholder="Poste ou entreprise">
+        </div>
+        <div class="field">
+            <label for="f-field">Domaine</label>
+            <select id="f-field"></select>
+        </div>
+        <div class="field">
+            <label for="f-source">Source</label>
+            <select id="f-source"></select>
+        </div>
+        <div class="field">
+            <label for="f-sort">Trier par date</label>
+            <select id="f-sort">
+                <option value="asc">Plus anciennes d'abord</option>
+                <option value="desc">Plus récentes d'abord</option>
+            </select>
+        </div>
+        <button type="reset" class="btn" id="f-reset" hidden>Effacer les filtres</button>
+    </form>
+
+    <div class="split">
+        <section aria-label="Liste des offres">
+            <p id="offer-count" class="count" aria-live="polite"></p>
+            <ul id="offer-list" class="offers"></ul>
+            <button type="button" id="more" class="btn" hidden>Afficher plus d'offres</button>
+        </section>
+        <section class="map-side" aria-label="Carte des offres">
+            <button type="button" id="map-toggle" class="btn" aria-expanded="false" aria-controls="map-box">Voir la carte</button>
+            <div id="map-box">
+                <div id="map" class="map"></div>
+                <p id="map-error" class="hint" hidden>La carte n'a pas pu être chargée. La liste reste utilisable.</p>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- MES OFFRES -->
+<main id="tab-mine" class="page" hidden>
+    <div class="page-head"><h1>Mes offres</h1></div>
+    <ul id="mine-list" class="offers"></ul>
+</main>
+
+<!-- PROFIL -->
+<main id="tab-profile" class="page" hidden>
+    <div class="page-head"><h1>Mon profil</h1></div>
+    <p class="text">Ton profil sert à préparer tes lettres de motivation. Il reste dans ce navigateur : le site ne l'envoie nulle part. Il fait partie de la demande que tu copies ensuite dans l'assistant de ton choix.</p>
+    <form id="profile-form" class="stack">
+        <label for="profile-text">Formation, expériences, compétences, dates de stage</label>
+        <textarea id="profile-text" rows="14" placeholder="Étudiant en…&#10;Stage de… mois à partir du…&#10;Expériences :&#10;Compétences :"></textarea>
+        <button class="btn primary" type="submit">Enregistrer le profil</button>
+        <p id="profile-status" class="status" role="status"></p>
+    </form>
+    <h2>Tes données</h2>
+    <p class="text">Zones, offres gardées, candidatures, profil et lettres sont enregistrés dans ce navigateur seulement. Si tu changes d'appareil ou vides ton navigateur, tu les perds.</p>
+    <button type="button" class="btn" id="erase">Effacer toutes mes données</button>
+</main>
+
+<!-- À PROPOS -->
+<main id="tab-about" class="page" hidden>
+    <div class="page-head"><h1>À propos</h1></div>
+    <div class="text about">
+        <p>Ce site rassemble des offres de stage trouvées automatiquement chaque jour sur LinkedIn et Indeed, autour de grandes villes françaises. Il n'est lié ni à LinkedIn, ni à Indeed, ni à une école.</p>
+        <p>La liste n'est pas complète et une offre peut être déjà pourvue. L'annonce d'origine fait foi. Quand la commune n'est pas reconnue, l'offre est placée sur la grande ville la plus proche de la recherche.</p>
+        <h2>Vie privée</h2>
+        <p>Pas de compte, pas de cookie, pas de mesure d'audience. Le site est hébergé par GitHub Pages. La carte vient de l'IGN, la recherche de villes de geo.api.gouv.fr et l'affichage de la carte de unpkg.com. Comme pour tout site, ces services reçoivent ton adresse IP, et geo.api.gouv.fr reçoit le nom de la ville que tu tapes.</p>
+        <h2>Signaler un problème</h2>
+        <p>Pour une erreur ou le retrait d'une offre, <a href="https://github.com/bmocydlarz/recherche-stages/issues" target="_blank" rel="noopener">ouvre une demande sur GitHub</a>.</p>
+    </div>
+</main>
+
+<div id="toast" class="toast" role="status" hidden>
+    <span id="toast-text"></span>
+    <button type="button" class="link" id="toast-undo">Annuler</button>
+</div>
+
+<dialog id="congrats" class="congrats" aria-labelledby="congrats-title">
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+    <div class="congrats-text">
+        <h2 id="congrats-title">Félicitations !</h2>
+        <p>Ton stage est confirmé. Bonne chance pour la suite !</p>
+        <button type="button" class="btn" id="congrats-close">Fermer</button>
+    </div>
+</dialog>
+
+<div id="print-sheet"></div>
+</body>
+</html>
